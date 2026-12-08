@@ -20053,7 +20053,7 @@ RedirectableRequest.prototype._sanitizeOptions = function (options) {
     }
   }
   // Ensure sensitive headers are always present
-  if (!isArray(options.sensitiveHeaders)) {
+  if (!Array.isArray(options.sensitiveHeaders)) {
     options.sensitiveHeaders = [];
   }
 
@@ -20429,10 +20429,6 @@ function isSubdomain(subdomain, domain) {
   assert(isString(subdomain) && isString(domain));
   var dot = subdomain.length - domain.length - 1;
   return dot > 0 && subdomain[dot] === "." && subdomain.endsWith(domain);
-}
-
-function isArray(value) {
-  return value instanceof Array;
 }
 
 function isString(value) {
@@ -72229,8 +72225,8 @@ const installWrapperBin = async (atmosDownloadPath) => {
     let source = "";
     let destination = "";
     try {
-        source = external_path_.resolve([__dirname, "..", "dist", "wrapper", "index.js"].join(external_path_.sep));
-        const orig = (0,external_fs_.readFileSync)(source, "utf8");
+        source = __nccwpck_require__.ab + "index1.js";
+        const orig = (0,external_fs_.readFileSync)(__nccwpck_require__.ab + "index1.js", "utf8");
         if (isWindows()) {
             destination = external_path_.join(atmosDownloadPath, WINDOWS_WRAPPER_NAME);
             const shimDestination = external_path_.join(atmosDownloadPath, WINDOWS_COMMAND_SHIM_NAME);
