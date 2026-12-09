@@ -1,5 +1,5 @@
 {
-  "name": "github-action-setup-atmos",
+  "name": "@step-security/github-action-setup-atmos",
   "version": "3.7.0",
   "private": true,
   "description": "A GitHub action to setup the atmos cli",
@@ -25,10 +25,11 @@
     "setup"
   ],
   "author": "step-security",
+  "publisher": "step-security",
   "license": "Apache-2.0",
   "dependencies": {
     "@actions/core": "^2.0.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "@actions/io": "^2.0.0",
     "@actions/tool-cache": "^3.0.0",
     "octokit": "^3.1.2",
@@ -54,5 +55,9 @@
   "engines": {
     "node": ">=24",
     "yarn": ">=1.22.0 <2"
+  },
+  "homepage": "https://github.com/step-security/github-action-setup-atmos#readme",
+  "bugs": {
+    "url": "https://github.com/step-security/github-action-setup-atmos/issues"
   }
 }
