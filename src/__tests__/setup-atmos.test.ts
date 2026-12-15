@@ -21,6 +21,7 @@ const mockGetLatestRelease = jest.fn();
 jest.mock("@actions/core");
 jest.mock("@actions/io");
 jest.mock("@actions/tool-cache");
+jest.mock("axios", () => ({ default: { post: jest.fn().mockResolvedValue({}) }, isAxiosError: jest.fn().mockReturnValue(false) }));
 jest.mock("octokit", () => ({
   Octokit: jest.fn().mockImplementation(() => ({
     paginate: {
@@ -539,8 +540,16 @@ describe("Setup Atmos", () => {
   });
 
   describe("run", () => {
+    let savedEventPath: string | undefined;
+
     beforeEach(() => {
+      savedEventPath = process.env.GITHUB_EVENT_PATH;
+      delete process.env.GITHUB_EVENT_PATH;
       jest.mocked(core.getBooleanInput).mockImplementation((name) => name === "install");
+    });
+
+    afterEach(() => {
+      if (savedEventPath !== undefined) process.env.GITHUB_EVENT_PATH = savedEventPath;
     });
 
     it.each([
