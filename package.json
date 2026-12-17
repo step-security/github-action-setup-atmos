@@ -1,6 +1,6 @@
 {
   "name": "@step-security/github-action-setup-atmos",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "private": true,
   "description": "A GitHub action to setup the atmos cli",
   "main": "dist/index.js",
