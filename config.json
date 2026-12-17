@@ -5,8 +5,13 @@
   "action_type": "node",
   "upstream": {
     "repository": "cloudposse/github-action-setup-atmos",
-    "synced_tag": "v3.7.0",
-    "synced_commit": "ad511faf93143d80f9f73ebdbc00dbdcea6d6bb0",
+    "synced_tag": "v3.8.0",
+    "synced_commit": "0f4e8270f912595d1fc45c4fe1cd47c8de155f31",
     "archived": false
+  },
+  "build": {
+    "package_manager": "yarn@1.22.22",
+    "node_version": "24",
+    "script": "build:wrapper"
   }
 }
