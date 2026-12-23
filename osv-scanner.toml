@@ -1,3 +1,15 @@
 [[IgnoredVulns]]
-id = "GHSA-gcqx-w48m-w2h4"
-reason = "deepmerge has no upstream fix; it is a dev-only transitive dependency of jest-config and is never included in the action's production dist"
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch DoS via globparts amplification; reachable only through dev dependencies (@typescript-eslint, jest, rimraf) — not bundled in dist; cannot affect the action at runtime. Fixed versions of @typescript-eslint (>=8.73.0) are blocked by min-release-age policy and jest has no upstream fix."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch escape() output mismatch; reachable only through dev dependencies (@typescript-eslint, jest, rimraf) — not bundled in dist; cannot affect the action at runtime. Fixed versions of @typescript-eslint (>=8.73.0) are blocked by min-release-age policy and jest has no upstream fix."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob AbortSignal cancellation bypass; reachable only through dev dependencies (jest, rimraf) — not bundled in dist; cannot affect the action at runtime. jest already at latest (30.5.2) with no upstream fix; rimraf upgrade blocked by min-release-age policy."
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob ignore patterns lack braceExpandMax limit; reachable only through jest (devDependency) — not bundled in dist; cannot affect the action at runtime. jest already at latest (30.5.2) with no upstream fix."
